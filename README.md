@@ -1,67 +1,60 @@
-# ✨ Glowing. – Skincare React Web App
+# Glowly: skincare shop
 
-**Glowly** is a fully responsive, elegant skincare e-commerce website built using **React**, **Tailwind CSS**, and **JavaScript**.  
-It features animated UI, interactive product sections, a personalized skincare quiz, and user-friendly features powered by LocalStorage and API integrations.
+![Glowly preview](preview.webp)
 
-## 🌐 Live Demo
+**Live:** https://glowinga.netlify.app/
 
-🔗 [View Website](https://beamish-pegasus-6227a7.netlify.app/)  
-_(Replace this with your actual Netlify link if different)_
+A complete skincare e-commerce site built with React, Vite, Tailwind CSS, React Router and Framer Motion. All data lives in `localStorage`, so carts, orders, subscriptions and reviews persist on the device and sync between tabs.
 
-## 📌 Key Features
+## For shoppers
 
-- 💅 Beautiful and soft animated UI with Tailwind CSS
-- 🧪 Skincare Quiz (basic & advanced) to suggest products
-- 🛒 Cart system with LocalStorage persistence
-- 🛍️ Product detail pages and product filtering
-- 🔄 Routine builder page for day/night routines
-- ✨ Favorite products page and CTA sections
+- **Routine builder**: add products to a morning and evening routine, drag to reorder, and get live checks:
+  - clashing actives (retinol with acids, vitamin C with acids);
+  - night products used in the morning;
+  - a missing SPF;
+  - wrong layering order.
+  
+  It also gives a routine health score, a suggested alternating schedule for retinol and acids, saved routines, and adds the whole routine to the bag in one click.
+- **Skin quiz**: four questions build a complete routine that is already conflict-free (all 448 answer combinations are checked).
+- **Ingredient glossary**: 21 ingredients, each with what it does, what it is good for, what it pairs with and what to keep it apart from, plus links to the products that contain it.
+- **Shop**:
+  - filters for category, skin type, concern, price, key ingredient and stock;
+  - search across products and ingredients;
+  - wishlist and recently viewed.
+- **Product pages**:
+  - sizes and subscribe & save (10% off, every 4–12 weeks);
+  - "complete the routine" suggestions;
+  - customer reviews with ratings, helpful votes and verified badges.
+- **Bag and checkout**:
+  - free-delivery progress bar and two free samples over €25;
+  - standard, express or pickup delivery and gift wrap with a card message;
+  - discount codes (`GLOW15`, `WELCOME10`) and Glow points.
+- **Orders**: tracking moves along by itself in the demo, and an order can be cancelled while it is still unpacked.
+- **Account**:
+  - orders and wishlist;
+  - subscriptions: skip, send now, pause, change frequency or cancel;
+  - saved routines;
+  - Glow points history: 1 point per euro and 10 per review, 100 points = €5.
 
-## 🛠️ Tech Stack
+## Store dashboard (`#/admin`, demo PIN `7531`)
 
-- React.js  
-- Tailwind CSS  
-- JavaScript (ES6)  
-- React Router DOM  
-- LocalStorage  
-- API integrations (for product data or AI suggestions)  
-- Express + Node.js (if backend is used)
+- **Overview**: revenue chart, best sellers, low-stock alerts and the latest orders.
+- **Orders**: fulfilment from packed to shipped to delivered.
+- **Products**: price and stock editing.
+- **Subscriptions**: upcoming shipments.
+- **Reviews**: moderation.
+- **Discount codes**: create and switch off codes.
+- **Customers** and **inbox**.
+- **Settings → Load sample data**.
 
-## 📁 Folder Structure
-
-Glowly/
-├── public/
-├── src/
-│ ├── components/
-│ ├── pages/
-│ ├── context/
-│ ├── data/
-│ ├── App.jsx
-│ └── main.jsx
-├── skincare-backend/ (if applicable)
-├── tailwind.config.js
-├── package.json
-
-
-## 🚀 Getting Started
+## Run locally
 
 ```bash
-git clone https://github.com/AlbinaDemaj/Glowly.git
-cd Glowly
-npm install
-npm run dev
+npm run setup   # install dependencies in app/
+npm run dev     # http://localhost:5173
+npm run build   # writes the site to the repository root
+```
 
+The built site sits in the repository root, so Netlify (see `netlify.toml`) and GitHub Pages can both publish it as-is.
 
-If you're using the backend:
-
-bash
-Copy
-Edit
-cd skincare-backend
-npm install
-node server.js
-
-👩‍💻 Author
-Albina Demaj
-📧 demajalbina3@gmail.com
-🔗 LinkedIn
+Demo project: payments are simulated (card 4242 4242 4242 4242). Product photos from Pexels.
