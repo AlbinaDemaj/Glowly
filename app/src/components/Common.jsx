@@ -1,3 +1,4 @@
+import BrandMark from "./BrandMark";
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
@@ -10,7 +11,7 @@ import { cartLines, lineKey, money, ratingFor, round2, validators } from "../lib
 export function Logo({ light }) {
   return (
     <Link to="/" className="flex items-center gap-2" aria-label="Glowly home">
-      <svg viewBox="0 0 64 64" className="h-8 w-8 shrink-0" aria-hidden="true"><rect width="64" height="64" rx="18" fill={light ? "#C4EEF4" : "#2B59C3"} /><circle cx="32" cy="34" r="14" fill={light ? "#2B59C3" : "#C4EEF4"} /><path d="M32 6l3.2 9.8L45 19l-9.8 3.2L32 32l-3.2-9.8L19 19l9.8-3.2z" fill="#F7D3D7" /></svg>
+      <BrandMark light={light} className="h-8 w-8" />
       <span className={`font-display text-[26px] font-bold tracking-tight ${light ? "text-milk" : "text-navy"}`}>glowly<span className="text-ocean">.</span></span>
     </Link>
   );
